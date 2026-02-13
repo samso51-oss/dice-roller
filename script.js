@@ -40,21 +40,25 @@ const rollDice = () => {
   const total = values.reduce((sum, curr) => sum + curr, 0);
   resultEl.textContent = `Résultat : ${values[0]} + ${values[1]} = ${total}`;
 
-  // Vérifier le pari
+  // Vérifier le pari après l'animation
   const betInput = document.getElementById('betInput');
   const betResult = document.getElementById('betResult');
   const bet = parseInt(betInput.value, 10);
 
-  if (bet >= 2 && bet <= 12) {
-    if (bet === total) {
-      betResult.textContent = '🎉 C\'est gagné !!!';
-      betResult.className = 'bet-result win';
-    } else {
-      betResult.textContent = '😢 C\'est perdu !';
-      betResult.className = 'bet-result lose';
-    }
-  } else {
-    betResult.textContent = '';
+  // Reset
+  betResult.textContent = '';
+  betResult.className = 'bet-result';
+
+  if (!isNaN(bet) && bet >= 2 && bet <= 12) {
+    setTimeout(() => {
+      if (bet === total) {
+        betResult.textContent = '🎉 C\'est gagné !!!';
+        betResult.className = 'bet-result win';
+      } else {
+        betResult.textContent = '😢 C\'est perdu !';
+        betResult.className = 'bet-result lose';
+      }
+    }, 650);
   }
 };
 
