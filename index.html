@@ -17,8 +17,13 @@
         <span class="pip"></span>
       </div>
     </div>
+    <div class="bet-section" id="betSection">
+      <label for="betInput">🎯 Ton pari (somme des 2 dés, entre 2 et 12) :</label>
+      <input type="number" id="betInput" min="2" max="12" placeholder="Ex: 7">
+    </div>
     <button id="rollButton">Lancer les dés</button>
     <p class="result" id="result">Clique sur le bouton pour jouer.</p>
+    <p class="bet-result" id="betResult"></p>
   </main>
   <script src="script.js"></script>
 </body>
